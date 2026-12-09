@@ -1,0 +1,84 @@
+.ah-scope {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  color: #30382d;
+  container-type: inline-size;
+}
+.ah-scope__unit {
+  position: relative;
+  width: 100%;
+  transform: rotate(-1.7deg);
+  transform-origin: 54% 61%;
+}
+.ah-scope__drawing { display: block; width: 100%; height: auto; overflow: visible; }
+.ah-scope__drawing text { font-variant-numeric: tabular-nums; }
+.ah-scope__brand, .ah-scope__dial-title {
+  font-family: "Arial Narrow", "Helvetica Neue", Arial, sans-serif; font-weight: 750; fill: #394233;
+}
+.ah-scope__brand { font-size: 12px; letter-spacing: 1.1px; }
+.ah-scope__dial-title { font-size: 11.5px; letter-spacing: 1.6px; }
+.ah-scope__model, .ah-scope__panel-tiny, .ah-scope__face-type,
+.ah-scope__crt-value, .ah-scope__crt-label, .ah-scope__crt-note, .ah-scope__crt-unit {
+  font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+.ah-scope__model { fill: #eeeeda; font-size: 10.4px; letter-spacing: .3px; font-weight: 600; }
+.ah-scope__face-type, .ah-scope__panel-tiny { fill: #505849; font-size: 9.8px; letter-spacing: .85px; font-weight: 700; }
+.ah-scope__panel-tiny { font-size: 9.2px; }
+.ah-scope__crt-label { fill: #c4e5ae; font-size: 11.5px; letter-spacing: 1.1px; font-weight: 600; }
+.ah-scope__crt-value {
+  fill: #d4ffad;
+  font-size: 39px;
+  letter-spacing: -2.3px;
+  font-weight: 600;
+}
+.ah-scope__crt-unit { font-size: 17.5px; letter-spacing: -.35px; font-weight: 500; }
+.ah-scope__crt-note { fill: #aac5a8; font-size: 9.3px; letter-spacing: 1px; font-weight: 500; }
+.ah-scope__pointer { transform: rotate(-55deg); transform-origin: 0 0; transition: transform .27s cubic-bezier(.2,.8,.25,1); }
+.ah-scope__dial-hit {
+  position: absolute; top: 34%; left: 72.6%; width: 12%; height: 19%;
+  margin: 0; padding: 0; border: 0; appearance: none; border-radius: 50%; background: transparent; color: inherit;
+  cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+}
+.ah-scope__keys {
+  position: absolute; display: grid; grid-template-columns: repeat(3, minmax(0,1fr));
+  top: 74.2%; left: 7.95%; width: 55.05%; height: 6.03%; gap: 0.76%;
+}
+.ah-scope__keys button {
+  position: relative; display: flex; align-items: center; justify-content: center;
+  gap: 7%; min-width: 0; height: 100%; margin: 0; padding: 0 3%;
+  font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px; font-size: clamp(9px,1.95cqw,14.5px);
+  font-weight: 700; line-height: 1; text-transform: uppercase; letter-spacing: .045em;
+  border: 1px solid #696d5e; border-radius: 2.5px; color: #343e33;
+  background: linear-gradient(177deg,#e9e8d5 0%,#d6d6c3 34%,#c2c5b1 82%,#9ca18e 83%,#a5a997 100%);
+  box-shadow: inset 0 1px 0 #faf7e5, 0 2px 1px #20251e;
+  cursor: pointer; appearance: none; touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+}
+.ah-scope__keys button::before {
+  content: ""; width: .52em; height: .52em; border-radius: 1px; background: #727966;
+  box-shadow: inset 0 1px 1px #444d3a; flex: 0 0 auto;
+}
+.ah-scope__keys button::after { content: ""; position: absolute; inset: -8px 0; }
+.ah-scope__keys button[aria-pressed="true"] {
+  border-color: #ad5b35; color: #35291e;
+  background: linear-gradient(178deg,#fda674,#ea8752 31%,#e17c46 85%,#bd623a 86%);
+  box-shadow: inset 0 1px 0 #ffc9a0, 0 1px 0 #292d25;
+}
+.ah-scope__keys button[aria-pressed="true"]::before { background: #583c26; box-shadow: inset 0 1px 1px #4b3322; }
+.ah-scope__keys button:hover { filter: brightness(1.045); }
+.ah-scope__keys button:focus-visible, .ah-scope__dial-hit:focus-visible { outline: 3px solid #176142; outline-offset: 3px; z-index: 1; }
+.ah-scope__sr {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ah-scope__pointer { transition: none; }
+}
+.ah-scope__compact { display: none; }
+@container (max-width: 460px) {
+  .ah-scope__compact { display: flex; align-items: center; justify-content: space-between; gap: 4px; margin: 1px 5px 6px; background: #f6f4ed; font: 400 .82rem/1.3 var(--mono); }
+  .ah-scope__compact select { min-height: 44px; max-width: 52%; font: inherit; color: #273528; background: #e9ebe0; border: 1px solid #a3aa96; border-radius: 4px; padding: 5px 23px 5px 7px; appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='m1 1 5 5 5-5' fill='none' stroke='%23273528' stroke-width='1.6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 7px center; background-size: 10px; }
+  .ah-scope__compact select:focus-visible { outline: 2px solid #176142; outline-offset: 2px; }
+  .ah-scope__compact span { text-align: right; font-weight: 600; }
+}
