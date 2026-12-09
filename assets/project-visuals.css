@@ -1,0 +1,37 @@
+.project-art.pv-stage {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  aspect-ratio: 3 / 2;
+  background: #0c1024;
+}
+.pv-stage > img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.pv-stage > .pv-art { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.pv-scene { transform: translateY(var(--pv-scroll, 0px)); }
+.pv-route-halo { transform-box: fill-box; transform-origin: center; animation: pv-origin-pulse 3s ease-out infinite; }
+.pv-stock-layer-2 { animation: pv-lift-middle 6s ease-in-out infinite; }
+.pv-stock-layer-3 { animation: pv-lift-top 6s ease-in-out infinite; }
+.pv-stock-lid { animation: pv-lift-lid 6s ease-in-out infinite; }
+.pv-film-plane-1 { animation: pv-shift-back 7s ease-in-out infinite; }
+.pv-film-plane-2 { animation: pv-shift-middle 7s ease-in-out infinite; }
+.pv-film-plane-3 { animation: pv-shift-front 7s ease-in-out infinite; }
+.pv-film-orbit { animation: pv-sky-pan 7s ease-in-out infinite; }
+.pv-stage:not(.pv-live) .pv-art * { animation-play-state: paused; }
+@keyframes pv-origin-pulse { 0%,12% { transform: scale(.66); opacity: .85; } 78%,100% { transform: scale(1.5); opacity: 0; } }
+@keyframes pv-lift-middle { 0%,17%,100% { transform: translateY(0); } 55%,69% { transform: translateY(4px); } }
+@keyframes pv-lift-top { 0%,17%,100% { transform: translateY(0); } 55%,69% { transform: translateY(-4px); } }
+@keyframes pv-lift-lid { 0%,17%,100% { transform: translateY(0); } 55%,69% { transform: translateY(-13px); } }
+@keyframes pv-shift-back { 0%,12%,100% { transform: translate(0,0); } 55%,70% { transform: translate(8px,-8px); } }
+@keyframes pv-shift-middle { 0%,12%,100% { transform: translate(0,0); } 55%,70% { transform: translate(3px,-3px); } }
+@keyframes pv-shift-front { 0%,12%,100% { transform: translate(0,0); } 55%,70% { transform: translate(-5px,4px); } }
+@keyframes pv-sky-pan { 0%,12%,100% { transform: translateX(0); } 55%,70% { transform: translateX(7px); } }
+html[data-motion='off'] .pv-art * { animation: none; }
+html[data-motion='off'] .pv-scene { transform: none; }
+@media(prefers-reduced-motion: reduce) {
+  .pv-art * { animation: none; }
+  .pv-scene { transform: none; }
+}
+.project-art.pv-stage { min-width:0; width:100%; max-width:100%; pointer-events:none; }
+@media(min-width:800px){
+  .project.featured .project-art.pv-stage { aspect-ratio:auto; min-height:0; }
+}

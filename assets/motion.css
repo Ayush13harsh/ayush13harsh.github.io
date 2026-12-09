@@ -1,0 +1,83 @@
+/* The circuit floor sits behind the content in the body's own stacking context. */
+body { isolation: isolate; }
+.field-space {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 87% 22%, rgb(49 71 163 / 14%), transparent 44%),
+    radial-gradient(ellipse at 8% 77%, rgb(1 112 143 / 14%), transparent 43%),
+    radial-gradient(ellipse at 78% 102%, rgb(83 53 143 / 12%), transparent 42%);
+}
+.motion-switch { display: none; }
+.motion-ready .motion-switch {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .55rem;
+  min-height: 38px;
+  padding: .4rem .7rem;
+  border: 1px solid #455b70;
+  border-radius: 4px;
+  background: #0f1b29;
+  color: #e0ebfc;
+  font: 500 .8rem/1.2 "IBM Plex Mono", var(--mono, monospace);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.motion-switch::before {
+  content: "";
+  width: 15px;
+  height: 12px;
+  background:
+    linear-gradient(#82e1ff 0 0) left center / 2px 5px,
+    linear-gradient(#82e1ff 0 0) 33% center / 2px 10px,
+    linear-gradient(#82e1ff 0 0) 66% center / 2px 7px,
+    linear-gradient(#82e1ff 0 0) right center / 2px 12px;
+  background-repeat: no-repeat;
+}
+.motion-switch[aria-pressed="false"]::before { opacity: .50; }
+.motion-switch:hover { border-color: #82b6d5; }
+.motion-switch:focus-visible { outline: 2px solid #87e9ff; outline-offset: 4px; }
+
+/* Nothing starts hidden. The observer adds the entrance only to arriving sections. */
+html[data-motion="on"] .motion-enter {
+  animation: field-arrive 720ms cubic-bezier(.17,.71,.24,1) var(--field-delay,0ms) backwards;
+}
+html[data-motion="on"] .project-art.motion-enter img {
+  animation: field-resolve 920ms cubic-bezier(.18,.75,.2,1) var(--field-delay,0ms) backwards;
+}
+html[data-motion="on"] .exp-row.motion-enter .result strong,
+html[data-motion="on"] .cert-row.motion-enter strong,
+html[data-motion="on"] .practice.motion-enter strong {
+  animation: field-readout 880ms cubic-bezier(.2,.76,.22,1) var(--field-delay,0ms) backwards;
+}
+@keyframes field-arrive {
+  from { opacity: .5; translate: 0 17px; rotate: x 2deg; }
+  to { opacity: 1; translate: none; rotate: none; }
+}
+@keyframes field-resolve {
+  from { scale: 1.038; opacity: .74; }
+  to { scale: 1; opacity: 1; }
+}
+@keyframes field-readout {
+  from { clip-path: inset(0 72% 0 0); }
+  to { clip-path: inset(0); }
+}
+html[data-motion="off"] { scroll-behavior: auto; }
+html[data-motion="off"] .motion-enter,
+html[data-motion="off"] .motion-enter * { animation: none !important; }
+@media (max-width: 640px) {
+  @keyframes field-arrive {
+    from { opacity: .62; translate: 0 11px; }
+    to { opacity: 1; translate: none; }
+  }
+}
+@media print {
+  .field-space, .motion-ready .motion-switch { display: none; }
+  .motion-enter, .motion-enter * { animation: none !important; }
+}
